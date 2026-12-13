@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Alex Rowan – Designer & Developer</title>
+<meta name="claude:search" content="A one-page parallax portfolio for a designer and developer. Each full-screen section has its own layered illustrated background that moves at different speeds while headings and text fly in from the sides as you scroll. Sections cover intro, about, selected work, skills and contact. Dark, atmospheric, landscape-inspired look.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
@@ -21,6 +22,10 @@ section:first-of-type{box-shadow:none}
 
 .content{position:relative;z-index:2;max-width:46rem;text-shadow:0 2px 24px #0006}
 .right .content{margin-left:auto;text-align:right}
+.content::before{content:"";position:absolute;inset:-1.5rem -2rem;z-index:-1;border-radius:1.2rem;background:rgba(10,10,20,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transition:opacity .8s ease}
+.content.on::before{opacity:1}
+@media (max-width:600px){.content::before{inset:-1rem}}
+@media (prefers-reduced-motion:reduce){.content::before{opacity:1;transition:none}}
 h1,h2{font-family:var(--head);font-weight:800;line-height:1;letter-spacing:-.03em}
 h1{font-size:clamp(3.5rem,11vw,9rem)}
 h2{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1.5rem}
@@ -130,6 +135,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
       s.style.transform=p>.01?'scale('+(1+p*.05).toFixed(3)+')':'';
       var on=top<vh*.6&&next>vh*.35;
       [].forEach.call(s.querySelectorAll('.fly'),function(el){el.classList.toggle('in',on);});
+      s.querySelector('.content').classList.toggle('on',on);
     });
   }
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
@@ -139,14 +145,43 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SNAP=.1; // share of a section that must be covered (down) or uncovered (up) before it snaps
   var cur=Math.round(window.scrollY/secs[0].offsetHeight);
+  var DURATION=600; // snap speed in milliseconds: lower is faster, higher is slower
+  var EASE=3; // ease-out strength: 1 is linear (no easing), higher glides in more softly
+  var raf,anim=false;
+  function go(y){
+    cancelAnimationFrame(raf);
+    if(reduce){window.scrollTo({top:y,behavior:'instant'});return;}
+    var y0=window.scrollY,t0=null;anim=true;
+    function step(t){
+      if(t0===null)t0=t;
+      var k=Math.min(1,(t-t0)/DURATION),e=1-Math.pow(1-k,EASE);
+      window.scrollTo({top:y0+(y-y0)*e,behavior:'instant'});
+      if(k<1)raf=requestAnimationFrame(step);else anim=false;
+    }
+    raf=requestAnimationFrame(step);
+  }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
+    window.addEventListener(ev,function(){if(anim){cancelAnimationFrame(raf);anim=false;cur=Math.round(window.scrollY/secs[0].offsetHeight);}},{passive:true});
+  });
   function frac(a){var w=Math.floor(a);return w+((a-w)>=SNAP?1:0);}
   function snap(){
+    if(anim)return;
     var h=secs[0].offsetHeight,pos=window.scrollY/h,d=pos-cur;
     var n=d>=0?frac(d):-frac(-d);
     cur=Math.max(0,Math.min(secs.length-1,cur+n));
     var target=cur*h;
-    if(Math.abs(target-window.scrollY)>2)window.scrollTo({top:target,behavior:reduce?'auto':'smooth'});
+    if(Math.abs(target-window.scrollY)>2)go(target);
   }
+  [].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
+    a.addEventListener('click',function(e){
+      var i=secs.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
+      if(i<0)return;
+      e.preventDefault();
+      clearTimeout(timer);
+      cur=i;
+      go(i*secs[0].offsetHeight);
+    });
+  });
   window.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(snap,140);},{passive:true});
 })();
 </script>
