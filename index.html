@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alex Rowan – Designer & Developer</title>
+<meta name="claude:search" content="A one-page parallax portfolio for a designer and developer. Each full-screen section has its own layered illustrated background that moves at different speeds while headings and text fly in from the sides as you scroll. Sections cover intro, about, selected work, skills and contact. Dark, atmospheric, landscape-inspired look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5f1e8;--muted:#d6d0c2;--accent:#ffb86b;--head:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--body:'Newsreader',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:#10131a;color:var(--ink);font-family:var(--body);font-size:1.25rem;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 1rem) 5vw 1rem;background:linear-gradient(#10131acc,transparent);font-family:var(--head);font-weight:500}
+nav a{color:var(--ink);text-decoration:none;margin-left:1.5rem;font-size:1rem}
+nav a:hover,nav a:focus-visible{color:var(--accent);outline:none}
+nav .logo{margin:0;font-weight:800;font-size:1.1rem}
+section{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:7rem 8vw}
+.layer{position:absolute;left:0;right:0;top:-20%;height:140%;pointer-events:none;will-change:transform}
+.layer svg{position:absolute;bottom:0;left:0;width:100%;height:55%}
+.layer.sky{height:140%}
+.content{position:relative;z-index:2;max-width:46rem;text-shadow:0 2px 24px #0006}
+.right .content{margin-left:auto;text-align:right}
+h1,h2{font-family:var(--head);font-weight:800;line-height:1;letter-spacing:-.03em}
+h1{font-size:clamp(3.5rem,11vw,9rem)}
+h2{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1.5rem}
+p{color:var(--muted);max-width:36rem}
+.right p{margin-left:auto}
+.lead{font-style:italic;font-size:1.5rem;color:var(--ink);margin-top:1.5rem}
+.work{list-style:none;padding:0;margin-top:1rem}
+.work li{padding:1.2rem 0;border-top:1px solid #ffffff40}
+.work h3{font-family:var(--head);font-size:1.7rem;font-weight:800}
+.work span{color:var(--accent);font-family:var(--head);font-weight:500;font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.right .tags{justify-content:flex-end}
+.tags span{font-family:var(--head);font-weight:500;font-size:1rem;padding:.4rem 1rem;border:1px solid #ffffff66;border-radius:99px;backdrop-filter:blur(4px)}
+.mail{display:inline-block;font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,4.5vw,3rem);color:var(--accent);text-decoration:none;border-bottom:3px solid currentColor}
+.mail:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+/* fly-in */
+.fly{opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.fly[data-from=left]{transform:translateX(-30vw)}
+.fly[data-from=right]{transform:translateX(30vw)}
+.fly[data-from=up]{transform:translateY(12vh)}
+.fly.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fly{transition:none;opacity:1;transform:none!important}html{scroll-behavior:auto}}
+@media (max-width:600px){nav a:not(.logo){margin-left:.9rem;font-size:.9rem}section{padding:6rem 6vw}.right .content{text-align:left}.right p{margin-left:0}.right .tags{justify-content:flex-start}}
+/* backgrounds */
+#hero{background:linear-gradient(#1b1f4b,#a4455e 70%,#ff9a5a)}
+#about{background:linear-gradient(#0f3b4a,#1f7a78 80%,#8fd1a8)}
+#work{background:linear-gradient(#2b1740,#6a2c70 75%,#d86a8c)}
+#skills{background:linear-gradient(#0b2a3d,#14506f 70%,#58a6c4)}
+#contact{background:linear-gradient(#1a1230,#41305f 60%,#e4a06b)}
+.bg{background-size:cover;background-position:center}
+section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:1}
+.sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff3c8,#ffb86b 55%,#ffb86b00 72%)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#hero">Alex Rowan</a>
+  <div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<section id="hero">
+  <div class="layer bg" data-speed="-.15" style="background-image:url('images/hero.jpg')"></div>
+  <div class="content">
+    <h1 class="fly" data-from="left">Alex<br>Rowan</h1>
+    <p class="lead fly" data-from="right" style="--d:.25s">I design and build calm, fast websites for people who make things.</p>
+  </div>
+</section>
+
+<section id="about" class="right">
+  <div class="layer bg" data-speed="-.15" style="background-image:url('images/about.jpg')"></div>
+  <div class="content">
+    <h2 class="fly" data-from="right">About</h2>
+    <p class="fly" data-from="left" style="--d:.2s">Eight years of turning rough ideas into clear interfaces. I started in print, moved to the web, and now work across design and front-end code so nothing gets lost between the two.</p>
+    <p class="fly" data-from="right" style="--d:.4s;margin-top:1rem">Based in Burnley. Working with clients worldwide.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="layer bg" data-speed="-.15" style="background-image:url('images/work.jpg')"></div>
+  <div class="content">
+    <h2 class="fly" data-from="left">Selected work</h2>
+    <ul class="work">
+      <li class="fly" data-from="left" style="--d:.15s"><h3>Harbour &amp; Co.</h3><span>Brand identity and online shop</span></li>
+      <li class="fly" data-from="right" style="--d:.3s"><h3>Fieldnotes</h3><span>Reading app, iOS and web</span></li>
+      <li class="fly" data-from="left" style="--d:.45s"><h3>Northern Rail Trails</h3><span>Interactive route maps</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="right">
+  <div class="layer bg" data-speed="-.15" style="background-image:url('images/skills.jpg')"></div>
+  <div class="content">
+    <h2 class="fly" data-from="right">Skills</h2>
+    <p class="fly" data-from="left" style="--d:.2s">The tools I reach for most.</p>
+    <div class="tags">
+      <span class="fly" data-from="up" style="--d:.3s">UI design</span>
+      <span class="fly" data-from="up" style="--d:.38s">Branding</span>
+      <span class="fly" data-from="up" style="--d:.46s">HTML &amp; CSS</span>
+      <span class="fly" data-from="up" style="--d:.54s">JavaScript</span>
+      <span class="fly" data-from="up" style="--d:.62s">React</span>
+      <span class="fly" data-from="up" style="--d:.7s">Accessibility</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="layer bg" data-speed="-.15" style="background-image:url('images/contact.jpg')"></div>
+  <div class="content">
+    <h2 class="fly" data-from="left">Let’s talk</h2>
+    <p class="fly" data-from="right" style="--d:.2s;margin-bottom:1.5rem">Have a project in mind? I’m taking on new work from January.</p>
+    <a class="mail fly" data-from="up" style="--d:.4s" href="mailto:hello@alexrowan.example">hello@alexrowan.example</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var layers=[].slice.call(document.querySelectorAll('.layer'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight;
+    layers.forEach(function(l){
+      var r=l.parentNode.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200)return;
+      var offset=(r.top+r.height/2)-vh/2;
+      l.style.transform='translate3d(0,'+(offset*parseFloat(l.dataset.speed)).toFixed(1)+'px,0)';
+    });
+  }
+  if(!reduce){
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  }
+  var els=document.querySelectorAll('.fly');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting);});
+    },{threshold:.25});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
