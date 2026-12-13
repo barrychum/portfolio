@@ -68,7 +68,7 @@ section::before{content:"";position:absolute;inset:0;background-image:var(--img)
 section[data-fit=fill]::before{display:none}
 /* dark overlay on top of every photo so the text stays readable.
    The last number in rgba(0,0,0,.35) is the strength: 0 = no overlay, .35 = current, .6 = much darker */
-section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:1}
+section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.0);z-index:1}
 .sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff3c8,#ffb86b 55%,#ffb86b00 72%)}
 </style>
 </head>
@@ -78,7 +78,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   <div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 </nav>
 
-<section id="hero" data-fit="width" style="--img:url('images/hero.jpg')">
+<section id="hero" data-fit="fill" style="--img:url('images/hero.jpg')">
   <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h1 class="fly" data-from="left">Alex<br>Rowan</h1>
@@ -86,7 +86,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="about" data-fit="width" style="--img:url('images/about.jpg')" class="right">
+<section id="about" data-fit="fill" style="--img:url('images/about.jpg')" class="right">
   <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="right">About</h2>
@@ -95,7 +95,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="work" data-fit="width" style="--img:url('images/work.jpg')">
+<section id="work" data-fit="fill" style="--img:url('images/work.jpg')">
   <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="left">Selected work</h2>
@@ -107,7 +107,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="skills" data-fit="width" style="--img:url('images/skills.jpg')" class="right">
+<section id="skills" data-fit="fill" style="--img:url('images/skills.jpg')" class="right">
   <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="right">Skills</h2>
@@ -123,7 +123,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="contact" data-fit="width" style="--img:url('images/contact.jpg')">
+<section id="contact" data-fit="fill" style="--img:url('images/contact.jpg')">
   <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="left">Let’s talk</h2>
