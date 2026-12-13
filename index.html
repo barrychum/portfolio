@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Alex Rowan – Designer & Developer</title>
-<meta name="claude:search" content="A one-page parallax portfolio for a designer and developer. Each full-screen section has its own layered illustrated background that moves at different speeds while headings and text fly in from the sides as you scroll. Sections cover intro, about, selected work, skills and contact. Dark, atmospheric, landscape-inspired look.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +57,17 @@ p{color:var(--muted);max-width:36rem}
 #work{background:linear-gradient(#2b1740,#6a2c70 75%,#d86a8c)}
 #skills{background:linear-gradient(#0b2a3d,#14506f 70%,#58a6c4)}
 #contact{background:linear-gradient(#1a1230,#41305f 60%,#e4a06b)}
-.bg{background-size:cover;background-position:center}
+/* PHOTO FIT: set data-fit on each <section> in the HTML. The default is width.
+   width = photo fits the screen width (empty space above/below is filled with a blurred copy)
+   height = photo fits the screen height (empty space at the sides is filled with a blurred copy)
+   fill = photo covers the whole screen, edges may be cropped */
+.bg{background-image:var(--img);background-size:100% auto;background-position:center;background-repeat:no-repeat}
+section[data-fit=height] .bg{background-size:auto 100%}
+section[data-fit=fill] .bg{background-size:cover}
+section::before{content:"";position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center;filter:blur(40px) brightness(.8);transform:scale(1.2)}
+section[data-fit=fill]::before{display:none}
+/* dark overlay on top of every photo so the text stays readable.
+   The last number in rgba(0,0,0,.35) is the strength: 0 = no overlay, .35 = current, .6 = much darker */
 section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:1}
 .sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff3c8,#ffb86b 55%,#ffb86b00 72%)}
 </style>
@@ -69,16 +78,16 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   <div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 </nav>
 
-<section id="hero">
-  <div class="layer bg" data-speed="-.15" style="background-image:url('images/hero.jpg')"></div>
+<section id="hero" data-fit="width" style="--img:url('images/hero.jpg')">
+  <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h1 class="fly" data-from="left">Alex<br>Rowan</h1>
     <p class="lead fly" data-from="right" style="--d:.25s">I design and build calm, fast websites for people who make things.</p>
   </div>
 </section>
 
-<section id="about" class="right">
-  <div class="layer bg" data-speed="-.15" style="background-image:url('images/about.jpg')"></div>
+<section id="about" data-fit="width" style="--img:url('images/about.jpg')" class="right">
+  <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="right">About</h2>
     <p class="fly" data-from="left" style="--d:.2s">Eight years of turning rough ideas into clear interfaces. I started in print, moved to the web, and now work across design and front-end code so nothing gets lost between the two.</p>
@@ -86,8 +95,8 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="work">
-  <div class="layer bg" data-speed="-.15" style="background-image:url('images/work.jpg')"></div>
+<section id="work" data-fit="width" style="--img:url('images/work.jpg')">
+  <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="left">Selected work</h2>
     <ul class="work">
@@ -98,8 +107,8 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="skills" class="right">
-  <div class="layer bg" data-speed="-.15" style="background-image:url('images/skills.jpg')"></div>
+<section id="skills" data-fit="width" style="--img:url('images/skills.jpg')" class="right">
+  <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="right">Skills</h2>
     <p class="fly" data-from="left" style="--d:.2s">The tools I reach for most.</p>
@@ -114,8 +123,8 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   </div>
 </section>
 
-<section id="contact">
-  <div class="layer bg" data-speed="-.15" style="background-image:url('images/contact.jpg')"></div>
+<section id="contact" data-fit="width" style="--img:url('images/contact.jpg')">
+  <div class="layer bg" data-speed="-.15"></div>
   <div class="content">
     <h2 class="fly" data-from="left">Let’s talk</h2>
     <p class="fly" data-from="right" style="--d:.2s;margin-bottom:1.5rem">Have a project in mind? I’m taking on new work from January.</p>
@@ -165,7 +174,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   }
   var timer;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SNAP=.1; // share of a section that must be covered (down) or uncovered (up) before it snaps
+  var SNAP=.02; // share of a section that must be covered (down) or uncovered (up) before it snaps
   var cur=Math.round(window.scrollY/secs[0].offsetHeight);
   var DURATION=600; // snap speed in milliseconds: lower is faster, higher is slower
   var EASE=3; // ease-out strength: 1 is linear (no easing), higher glides in more softly

@@ -1,4 +1,4 @@
-# Version 0.4.1 (bugfix)
+# Version 0.4.2 (bugfix)
 - one page version
 - fly in text
 - parallex version
