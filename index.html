@@ -26,6 +26,9 @@ section:first-of-type{box-shadow:none}
 .content.on::before{opacity:1}
 @media (max-width:600px){.content::before{inset:-1rem}}
 @media (prefers-reduced-motion:reduce){.content::before{opacity:1;transition:none}}
+body{position:relative}
+@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}}
+.snap{position:absolute;left:0;width:1px;height:100vh;height:100svh;top:calc(var(--i)*100vh);top:calc(var(--i)*100svh);pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
 h1,h2{font-family:var(--head);font-weight:800;line-height:1;letter-spacing:-.03em}
 h1{font-size:clamp(3.5rem,11vw,9rem)}
 h2{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1.5rem}
@@ -141,6 +144,25 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
   update();
+  var TOUCH=window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if(TOUCH){
+    /* phones and tablets: let the browser do the snapping (sections are sticky, so invisible markers mark the snap points) */
+    secs.forEach(function(s,i){
+      var m=document.createElement('div');
+      m.className='snap';
+      m.style.setProperty('--i',i);
+      document.body.appendChild(m);
+    });
+    [].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
+      a.addEventListener('click',function(e){
+        var i=secs.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
+        if(i<0)return;
+        e.preventDefault();
+        window.scrollTo({top:i*secs[0].offsetHeight,behavior:'smooth'});
+      });
+    });
+    return;
+  }
   var timer;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SNAP=.1; // share of a section that must be covered (down) or uncovered (up) before it snaps
@@ -156,7 +178,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
       if(t0===null)t0=t;
       var k=Math.min(1,(t-t0)/DURATION),e=1-Math.pow(1-k,EASE);
       window.scrollTo({top:y0+(y-y0)*e,behavior:'instant'});
-      if(k<1)raf=requestAnimationFrame(step);else anim=false;
+      if(k<1)raf=requestAnimationFrame(step);else{anim=false;if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'});}
     }
     raf=requestAnimationFrame(step);
   }
@@ -169,7 +191,7 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
     var h=secs[0].offsetHeight,pos=window.scrollY/h,d=pos-cur;
     var n=d>=0?frac(d):-frac(-d);
     cur=Math.max(0,Math.min(secs.length-1,cur+n));
-    var target=cur*h;
+    var target=Math.min(cur*h,document.documentElement.scrollHeight-window.innerHeight);
     if(Math.abs(target-window.scrollY)>2)go(target);
   }
   [].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
@@ -182,7 +204,18 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
       go(i*secs[0].offsetHeight);
     });
   });
-  window.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(snap,140);},{passive:true});
+  var touching=false,lastY=0;
+  function settle(){
+    if(touching)return;
+    var y=window.scrollY;
+    if(Math.abs(y-lastY)>.5){lastY=y;timer=setTimeout(settle,100);return;}
+    snap();
+  }
+  window.addEventListener('touchstart',function(){touching=true;clearTimeout(timer);},{passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){
+    window.addEventListener(ev,function(){touching=false;clearTimeout(timer);lastY=window.scrollY;timer=setTimeout(settle,140);},{passive:true});
+  });
+  window.addEventListener('scroll',function(){clearTimeout(timer);lastY=window.scrollY;timer=setTimeout(settle,140);},{passive:true});
 })();
 </script>
 </body>
