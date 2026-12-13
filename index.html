@@ -1,231 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<title>Alex Rowan – Designer & Developer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#f5f1e8;--muted:#d6d0c2;--accent:#ffb86b;--head:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--body:'Newsreader',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:#10131a;color:var(--ink);font-family:var(--body);font-size:1.25rem;line-height:1.6;overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 1rem) 5vw 1rem;background:linear-gradient(#10131acc,transparent);font-family:var(--head);font-weight:500}
-nav a{color:var(--ink);text-decoration:none;margin-left:1.5rem;font-size:1rem}
-nav a:hover,nav a:focus-visible{color:var(--accent);outline:none}
-nav .logo{margin:0;font-weight:800;font-size:1.1rem}
-section{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:5rem 8vw;box-shadow:0 -24px 48px #0008}
-section:first-of-type{box-shadow:none}
-.layer{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}
-.layer svg{position:absolute;bottom:0;left:0;width:100%;height:55%}
-
-.content{position:relative;z-index:2;max-width:46rem;text-shadow:0 2px 24px #0006}
-.right .content{margin-left:auto;text-align:right}
-.content::before{content:"";position:absolute;inset:-1.5rem -2rem;z-index:-1;border-radius:1.2rem;background:rgba(10,10,20,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transition:opacity .8s ease}
-.content.on::before{opacity:1}
-@media (max-width:600px){.content::before{inset:-1rem}}
-@media (prefers-reduced-motion:reduce){.content::before{opacity:1;transition:none}}
-body{position:relative}
-@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y mandatory}}
-.snap{position:absolute;left:0;width:1px;height:100vh;height:100svh;top:calc(var(--i)*100vh);top:calc(var(--i)*100svh);pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-h1,h2{font-family:var(--head);font-weight:800;line-height:1;letter-spacing:-.03em}
-h1{font-size:clamp(3.5rem,11vw,9rem)}
-h2{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1.5rem}
-p{color:var(--muted);max-width:36rem}
-.right p{margin-left:auto}
-.lead{font-style:italic;font-size:1.5rem;color:var(--ink);margin-top:1.5rem}
-.work{list-style:none;padding:0;margin-top:1rem}
-.work li{padding:1.2rem 0;border-top:1px solid #ffffff40}
-.work h3{font-family:var(--head);font-size:1.7rem;font-weight:800}
-.work span{color:var(--accent);font-family:var(--head);font-weight:500;font-size:1rem}
-.tags{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
-.right .tags{justify-content:flex-end}
-.tags span{font-family:var(--head);font-weight:500;font-size:1rem;padding:.4rem 1rem;border:1px solid #ffffff66;border-radius:99px;backdrop-filter:blur(4px)}
-.mail{display:inline-block;font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,4.5vw,3rem);color:var(--accent);text-decoration:none;border-bottom:3px solid currentColor}
-.mail:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
-/* fly-in */
-.fly{opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-.fly[data-from=left]{transform:translateX(-30vw)}
-.fly[data-from=right]{transform:translateX(30vw)}
-.fly[data-from=up]{transform:translateY(12vh)}
-.fly.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.fly{transition:none;opacity:1;transform:none!important}html{scroll-behavior:auto}}
-@media (max-width:600px){nav a:not(.logo){margin-left:.9rem;font-size:.9rem}section{padding:6rem 6vw}.right .content{text-align:left}.right p{margin-left:0}.right .tags{justify-content:flex-start}}
-/* backgrounds */
-#hero{background:linear-gradient(#1b1f4b,#a4455e 70%,#ff9a5a)}
-#about{background:linear-gradient(#0f3b4a,#1f7a78 80%,#8fd1a8)}
-#work{background:linear-gradient(#2b1740,#6a2c70 75%,#d86a8c)}
-#skills{background:linear-gradient(#0b2a3d,#14506f 70%,#58a6c4)}
-#contact{background:linear-gradient(#1a1230,#41305f 60%,#e4a06b)}
-/* PHOTO FIT: set data-fit on each <section> in the HTML. The default is width.
-   width = photo fits the screen width (empty space above/below is filled with a blurred copy)
-   height = photo fits the screen height (empty space at the sides is filled with a blurred copy)
-   fill = photo covers the whole screen, edges may be cropped */
-.bg{background-image:var(--img);background-size:100% auto;background-position:center;background-repeat:no-repeat}
-section[data-fit=height] .bg{background-size:auto 100%}
-section[data-fit=fill] .bg{background-size:cover}
-section::before{content:"";position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center;filter:blur(40px) brightness(.8);transform:scale(1.2)}
-section[data-fit=fill]::before{display:none}
-/* dark overlay on top of every photo so the text stays readable.
-   The last number in rgba(0,0,0,.35) is the strength: 0 = no overlay, .35 = current, .6 = much darker */
-section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.0);z-index:1}
-.sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff3c8,#ffb86b 55%,#ffb86b00 72%)}
-</style>
+  <meta charset="utf-8">
+  <title>Alex Rowan – Designer & Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<nav>
-  <a class="logo" href="#hero">Alex Rowan</a>
-  <div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-</nav>
-
-<section id="hero" data-fit="fill" style="--img:url('images/hero.jpg')">
-  <div class="layer bg" data-speed="-.15"></div>
-  <div class="content">
-    <h1 class="fly" data-from="left">Alex<br>Rowan</h1>
-    <p class="lead fly" data-from="right" style="--d:.25s">I design and build calm, fast websites for people who make things.</p>
-  </div>
-</section>
-
-<section id="about" data-fit="fill" style="--img:url('images/about.jpg')" class="right">
-  <div class="layer bg" data-speed="-.15"></div>
-  <div class="content">
-    <h2 class="fly" data-from="right">About</h2>
-    <p class="fly" data-from="left" style="--d:.2s">Eight years of turning rough ideas into clear interfaces. I started in print, moved to the web, and now work across design and front-end code so nothing gets lost between the two.</p>
-    <p class="fly" data-from="right" style="--d:.4s;margin-top:1rem">Based in Burnley. Working with clients worldwide.</p>
-  </div>
-</section>
-
-<section id="work" data-fit="fill" style="--img:url('images/work.jpg')">
-  <div class="layer bg" data-speed="-.15"></div>
-  <div class="content">
-    <h2 class="fly" data-from="left">Selected work</h2>
-    <ul class="work">
-      <li class="fly" data-from="left" style="--d:.15s"><h3>Harbour &amp; Co.</h3><span>Brand identity and online shop</span></li>
-      <li class="fly" data-from="right" style="--d:.3s"><h3>Fieldnotes</h3><span>Reading app, iOS and web</span></li>
-      <li class="fly" data-from="left" style="--d:.45s"><h3>Northern Rail Trails</h3><span>Interactive route maps</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="skills" data-fit="fill" style="--img:url('images/skills.jpg')" class="right">
-  <div class="layer bg" data-speed="-.15"></div>
-  <div class="content">
-    <h2 class="fly" data-from="right">Skills</h2>
-    <p class="fly" data-from="left" style="--d:.2s">The tools I reach for most.</p>
-    <div class="tags">
-      <span class="fly" data-from="up" style="--d:.3s">UI design</span>
-      <span class="fly" data-from="up" style="--d:.38s">Branding</span>
-      <span class="fly" data-from="up" style="--d:.46s">HTML &amp; CSS</span>
-      <span class="fly" data-from="up" style="--d:.54s">JavaScript</span>
-      <span class="fly" data-from="up" style="--d:.62s">React</span>
-      <span class="fly" data-from="up" style="--d:.7s">Accessibility</span>
+  <nav>
+    <a class="logo" href="#hero">Alex Rowan</a>
+    <div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
-  </div>
-</section>
+  </nav>
 
-<section id="contact" data-fit="fill" style="--img:url('images/contact.jpg')">
-  <div class="layer bg" data-speed="-.15"></div>
-  <div class="content">
-    <h2 class="fly" data-from="left">Let’s talk</h2>
-    <p class="fly" data-from="right" style="--d:.2s;margin-bottom:1.5rem">Have a project in mind? I’m taking on new work from January.</p>
-    <a class="mail fly" data-from="up" style="--d:.4s" href="mailto:hello@alexrowan.example">hello@alexrowan.example</a>
-  </div>
-</section>
+  <section id="hero" data-fit="width" style="--img:url('images/hero.jpg')">
+    <div class="layer bg" data-speed="-.15"></div>
+    <div class="content">
+      <h1 class="fly" data-from="left">Alex<br>Rowan</h1>
+      <p class="lead fly" data-from="right" style="--d:.25s">I design and build calm, fast websites for people who make
+        things.</p>
+    </div>
+  </section>
 
-<script>
-(function(){
-  var secs=[].slice.call(document.querySelectorAll('section'));
-  var ticking=false;
-  function update(){
-    ticking=false;
-    var vh=window.innerHeight;
-    secs.forEach(function(s,i){
-      var top=s.getBoundingClientRect().top;
-      var next=secs[i+1]?secs[i+1].getBoundingClientRect().top:Infinity;
-      var p=next===Infinity?0:Math.min(1,Math.max(0,1-next/vh));
-      s.style.filter=p>.01?'blur('+(p*10).toFixed(1)+'px) brightness('+(1-p*.35).toFixed(2)+')':'';
-      s.style.transform=p>.01?'scale('+(1+p*.05).toFixed(3)+')':'';
-      var on=top<vh*.6&&next>vh*.35;
-      [].forEach.call(s.querySelectorAll('.fly'),function(el){el.classList.toggle('in',on);});
-      s.querySelector('.content').classList.toggle('on',on);
-    });
-  }
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
-  window.addEventListener('resize',update);
-  update();
-  var TOUCH=window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if(TOUCH){
-    /* phones and tablets: let the browser do the snapping (sections are sticky, so invisible markers mark the snap points) */
-    secs.forEach(function(s,i){
-      var m=document.createElement('div');
-      m.className='snap';
-      m.style.setProperty('--i',i);
-      document.body.appendChild(m);
-    });
-    [].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
-      a.addEventListener('click',function(e){
-        var i=secs.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
-        if(i<0)return;
-        e.preventDefault();
-        window.scrollTo({top:i*secs[0].offsetHeight,behavior:'smooth'});
-      });
-    });
-    return;
-  }
-  var timer;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SNAP=.02; // share of a section that must be covered (down) or uncovered (up) before it snaps
-  var cur=Math.round(window.scrollY/secs[0].offsetHeight);
-  var DURATION=600; // snap speed in milliseconds: lower is faster, higher is slower
-  var EASE=3; // ease-out strength: 1 is linear (no easing), higher glides in more softly
-  var raf,anim=false;
-  function go(y){
-    cancelAnimationFrame(raf);
-    if(reduce){window.scrollTo({top:y,behavior:'instant'});return;}
-    var y0=window.scrollY,t0=null;anim=true;
-    function step(t){
-      if(t0===null)t0=t;
-      var k=Math.min(1,(t-t0)/DURATION),e=1-Math.pow(1-k,EASE);
-      window.scrollTo({top:y0+(y-y0)*e,behavior:'instant'});
-      if(k<1)raf=requestAnimationFrame(step);else{anim=false;if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'});}
-    }
-    raf=requestAnimationFrame(step);
-  }
-  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
-    window.addEventListener(ev,function(){if(anim){cancelAnimationFrame(raf);anim=false;cur=Math.round(window.scrollY/secs[0].offsetHeight);}},{passive:true});
-  });
-  function frac(a){var w=Math.floor(a);return w+((a-w)>=SNAP?1:0);}
-  function snap(){
-    if(anim)return;
-    var h=secs[0].offsetHeight,pos=window.scrollY/h,d=pos-cur;
-    var n=d>=0?frac(d):-frac(-d);
-    cur=Math.max(0,Math.min(secs.length-1,cur+n));
-    var target=Math.min(cur*h,document.documentElement.scrollHeight-window.innerHeight);
-    if(Math.abs(target-window.scrollY)>2)go(target);
-  }
-  [].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){
-    a.addEventListener('click',function(e){
-      var i=secs.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
-      if(i<0)return;
-      e.preventDefault();
-      clearTimeout(timer);
-      cur=i;
-      go(i*secs[0].offsetHeight);
-    });
-  });
-  var touching=false,lastY=0;
-  function settle(){
-    if(touching)return;
-    var y=window.scrollY;
-    if(Math.abs(y-lastY)>.5){lastY=y;timer=setTimeout(settle,100);return;}
-    snap();
-  }
-  window.addEventListener('touchstart',function(){touching=true;clearTimeout(timer);},{passive:true});
-  ['touchend','touchcancel'].forEach(function(ev){
-    window.addEventListener(ev,function(){touching=false;clearTimeout(timer);lastY=window.scrollY;timer=setTimeout(settle,140);},{passive:true});
-  });
-  window.addEventListener('scroll',function(){clearTimeout(timer);lastY=window.scrollY;timer=setTimeout(settle,140);},{passive:true});
-})();
-</script>
+  <section id="about" data-fit="width" style="--img:url('images/about.jpg')" class="right">
+    <div class="layer bg" data-speed="-.15"></div>
+    <div class="content">
+      <h2 class="fly" data-from="right">About</h2>
+      <p class="fly" data-from="left" style="--d:.2s">Eight years of turning rough ideas into clear interfaces. I
+        started in print, moved to the web, and now work across design and front-end code so nothing gets lost between
+        the two.</p>
+      <p class="fly" data-from="right" style="--d:.4s;margin-top:1rem">Based in Burnley. Working with clients worldwide.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" data-fit="width" style="--img:url('images/work.jpg')">
+    <div class="layer bg" data-speed="-.15"></div>
+    <div class="content">
+      <h2 class="fly" data-from="left">Selected work</h2>
+      <ul class="work">
+        <li class="fly" data-from="left" style="--d:.15s">
+          <h3>Harbour &amp; Co.</h3><span>Brand identity and online shop</span>
+        </li>
+        <li class="fly" data-from="right" style="--d:.3s">
+          <h3>Fieldnotes</h3><span>Reading app, iOS and web</span>
+        </li>
+        <li class="fly" data-from="left" style="--d:.45s">
+          <h3>Northern Rail Trails</h3><span>Interactive route maps</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" data-fit="width" style="--img:url('images/skills.jpg')" class="right">
+    <div class="layer bg" data-speed="-.15"></div>
+    <div class="content">
+      <h2 class="fly" data-from="right">Skills</h2>
+      <p class="fly" data-from="left" style="--d:.2s">The tools I reach for most.</p>
+      <div class="tags">
+        <span class="fly" data-from="up" style="--d:.3s">UI design</span>
+        <span class="fly" data-from="up" style="--d:.38s">Branding</span>
+        <span class="fly" data-from="up" style="--d:.46s">HTML &amp; CSS</span>
+        <span class="fly" data-from="up" style="--d:.54s">JavaScript</span>
+        <span class="fly" data-from="up" style="--d:.62s">React</span>
+        <span class="fly" data-from="up" style="--d:.7s">Accessibility</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-fit="width" style="--img:url('images/contact.jpg')">
+    <div class="layer bg" data-speed="-.15"></div>
+    <div class="content">
+      <h2 class="fly" data-from="left">Let’s talk</h2>
+      <p class="fly" data-from="right" style="--d:.2s;margin-bottom:1.5rem">Have a project in mind? I’m taking on new
+        work from January.</p>
+      <a class="mail fly" data-from="up" style="--d:.4s"
+        href="mailto:hello@alexrowan.example">hello@alexrowan.example</a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
+
 </html>

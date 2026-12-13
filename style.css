@@ -1,0 +1,385 @@
+:root {
+   --ink: #f5f1e8;
+   --muted: #d6d0c2;
+   --accent: #ffb86b;
+   --head: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+   --body: 'Newsreader', Georgia, serif;
+   box-sizing: border-box
+}
+
+html {
+   scroll-behavior: smooth
+}
+
+* {
+   box-sizing: border-box;
+   margin: 0
+}
+
+body {
+   background: #10131a;
+   color: var(--ink);
+   font-family: var(--body);
+   font-size: 1.25rem;
+   line-height: 1.6;
+   overflow-x: hidden
+}
+
+nav {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   z-index: 10;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: calc(env(safe-area-inset-top, 0px) + 1rem) 5vw 1rem;
+   background: linear-gradient(#10131acc, transparent);
+   font-family: var(--head);
+   font-weight: 500
+}
+
+nav a {
+   color: var(--ink);
+   text-decoration: none;
+   margin-left: 1.5rem;
+   font-size: 1rem
+}
+
+nav a:hover,
+nav a:focus-visible {
+   color: var(--accent);
+   outline: none
+}
+
+nav .logo {
+   margin: 0;
+   font-weight: 800;
+   font-size: 1.1rem
+}
+
+section {
+   position: sticky;
+   top: 0;
+   height: 100vh;
+   height: 100svh;
+   height: 100dvh;
+   display: flex;
+   align-items: center;
+   overflow: hidden;
+   padding: 5rem 8vw;
+   box-shadow: 0 -24px 48px #0008
+}
+
+section:first-of-type {
+   box-shadow: none
+}
+
+.layer {
+   position: absolute;
+   left: 0;
+   right: 0;
+   top: 0;
+   height: 100%;
+   pointer-events: none
+}
+
+.layer svg {
+   position: absolute;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   height: 55%
+}
+
+.content {
+   position: relative;
+   z-index: 2;
+   max-width: 46rem;
+   text-shadow: 0 2px 24px #0006
+}
+
+.right .content {
+   margin-left: auto;
+   text-align: right
+}
+
+.content::before {
+   content: "";
+   position: absolute;
+   inset: -1.5rem -2rem;
+   z-index: -1;
+   border-radius: 1.2rem;
+   background: rgba(10, 10, 20, .45);
+   -webkit-backdrop-filter: blur(8px);
+   backdrop-filter: blur(8px);
+   box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+   opacity: 0;
+   transition: opacity .8s ease
+}
+
+.content.on::before {
+   opacity: 1
+}
+
+@media (max-width:600px) {
+   .content::before {
+      inset: -1rem
+   }
+}
+
+@media (prefers-reduced-motion:reduce) {
+   .content::before {
+      opacity: 1;
+      transition: none
+   }
+}
+
+body {
+   position: relative
+}
+
+@media (hover:none) and (pointer:coarse) {
+   html {
+      scroll-snap-type: y mandatory
+   }
+}
+
+.snap {
+   position: absolute;
+   left: 0;
+   width: 1px;
+   height: 100vh;
+   height: 100svh;
+   height: 100dvh;
+   top: calc(var(--i)*100vh);
+   top: calc(var(--i)*100svh);
+   top: calc(var(--i)*100dvh);
+   pointer-events: none;
+   scroll-snap-align: start;
+   scroll-snap-stop: always
+}
+
+h1,
+h2 {
+   font-family: var(--head);
+   font-weight: 800;
+   line-height: 1;
+   letter-spacing: -.03em
+}
+
+h1 {
+   font-size: clamp(3.5rem, 11vw, 9rem)
+}
+
+h2 {
+   font-size: clamp(2.6rem, 7vw, 5.5rem);
+   margin-bottom: 1.5rem
+}
+
+p {
+   color: var(--muted);
+   max-width: 36rem
+}
+
+.right p {
+   margin-left: auto
+}
+
+.lead {
+   font-style: italic;
+   font-size: 1.5rem;
+   color: var(--ink);
+   margin-top: 1.5rem
+}
+
+.work {
+   list-style: none;
+   padding: 0;
+   margin-top: 1rem
+}
+
+.work li {
+   padding: 1.2rem 0;
+   border-top: 1px solid #ffffff40
+}
+
+.work h3 {
+   font-family: var(--head);
+   font-size: 1.7rem;
+   font-weight: 800
+}
+
+.work span {
+   color: var(--accent);
+   font-family: var(--head);
+   font-weight: 500;
+   font-size: 1rem
+}
+
+.tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: .7rem;
+   margin-top: 1.5rem
+}
+
+.right .tags {
+   justify-content: flex-end
+}
+
+.tags span {
+   font-family: var(--head);
+   font-weight: 500;
+   font-size: 1rem;
+   padding: .4rem 1rem;
+   border: 1px solid #ffffff66;
+   border-radius: 99px;
+   backdrop-filter: blur(4px)
+}
+
+.mail {
+   display: inline-block;
+   font-family: var(--head);
+   font-weight: 800;
+   font-size: clamp(1.4rem, 4.5vw, 3rem);
+   color: var(--accent);
+   text-decoration: none;
+   border-bottom: 3px solid currentColor
+}
+
+.mail:focus-visible {
+   outline: 3px solid var(--ink);
+   outline-offset: 6px
+}
+
+/* fly-in */
+.fly {
+   opacity: 0;
+   transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1);
+   transition-delay: var(--d, 0s)
+}
+
+.fly[data-from=left] {
+   transform: translateX(-30vw)
+}
+
+.fly[data-from=right] {
+   transform: translateX(30vw)
+}
+
+.fly[data-from=up] {
+   transform: translateY(12vh)
+}
+
+.fly.in {
+   opacity: 1;
+   transform: none
+}
+
+@media (prefers-reduced-motion:reduce) {
+   .fly {
+      transition: none;
+      opacity: 1;
+      transform: none !important
+   }
+
+   html {
+      scroll-behavior: auto
+   }
+}
+
+@media (max-width:600px) {
+   nav a:not(.logo) {
+      margin-left: .9rem;
+      font-size: .9rem
+   }
+
+   section {
+      padding: 6rem 6vw
+   }
+
+   .right .content {
+      text-align: left
+   }
+
+   .right p {
+      margin-left: 0
+   }
+
+   .right .tags {
+      justify-content: flex-start
+   }
+}
+
+/* backgrounds */
+#hero {
+   background: linear-gradient(#1b1f4b, #a4455e 70%, #ff9a5a)
+}
+
+#about {
+   background: linear-gradient(#0f3b4a, #1f7a78 80%, #8fd1a8)
+}
+
+#work {
+   background: linear-gradient(#2b1740, #6a2c70 75%, #d86a8c)
+}
+
+#skills {
+   background: linear-gradient(#0b2a3d, #14506f 70%, #58a6c4)
+}
+
+#contact {
+   background: linear-gradient(#1a1230, #41305f 60%, #e4a06b)
+}
+
+/* PHOTO FIT: set data-fit on each <section> in the HTML. The default is width.
+   width = photo fits the screen width (empty space above/below is filled with a blurred copy)
+   height = photo fits the screen height (empty space at the sides is filled with a blurred copy)
+   fill = photo covers the whole screen, edges may be cropped */
+.bg {
+   background-image: var(--img);
+   background-size: 100% auto;
+   background-position: center;
+   background-repeat: no-repeat
+}
+
+section[data-fit=height] .bg {
+   background-size: auto 100%
+}
+
+section[data-fit=fill] .bg {
+   background-size: cover
+}
+
+section::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background-image: var(--img);
+   background-size: cover;
+   background-position: center;
+   filter: blur(40px) brightness(.8);
+   transform: scale(1.2)
+}
+
+section[data-fit=fill]::before {
+   display: none
+}
+
+/* dark overlay on top of every photo so the text stays readable.
+   The last number in rgba(0,0,0,.35) is the strength: 0 = no overlay, .35 = current, .6 = much darker */
+section::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: rgba(0, 0, 0, 0.0);
+   z-index: 1
+}
+
+.sun {
+   position: absolute;
+   border-radius: 50%;
+   background: radial-gradient(circle, #fff3c8, #ffb86b 55%, #ffb86b00 72%)
+}
