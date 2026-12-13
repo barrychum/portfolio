@@ -1,4 +1,6 @@
-# Version 0.2
+# Version 0.3
 - one page version
 - fly in text
 - parallex version
+- snap version
+

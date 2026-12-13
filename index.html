@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Alex Rowan – Designer & Developer</title>
-<meta name="claude:search" content="A one-page parallax portfolio for a designer and developer. Each full-screen section has its own layered illustrated background that moves at different speeds while headings and text fly in from the sides as you scroll. Sections cover intro, about, selected work, skills and contact. Dark, atmospheric, landscape-inspired look.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +125,9 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
     secs.forEach(function(s,i){
       var top=s.getBoundingClientRect().top;
       var next=secs[i+1]?secs[i+1].getBoundingClientRect().top:Infinity;
+      var p=next===Infinity?0:Math.min(1,Math.max(0,1-next/vh));
+      s.style.filter=p>.01?'blur('+(p*10).toFixed(1)+'px) brightness('+(1-p*.35).toFixed(2)+')':'';
+      s.style.transform=p>.01?'scale('+(1+p*.05).toFixed(3)+')':'';
       var on=top<vh*.6&&next>vh*.35;
       [].forEach.call(s.querySelectorAll('.fly'),function(el){el.classList.toggle('in',on);});
     });
@@ -133,6 +135,19 @@ section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
   update();
+  var timer;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SNAP=.1; // share of a section that must be covered (down) or uncovered (up) before it snaps
+  var cur=Math.round(window.scrollY/secs[0].offsetHeight);
+  function frac(a){var w=Math.floor(a);return w+((a-w)>=SNAP?1:0);}
+  function snap(){
+    var h=secs[0].offsetHeight,pos=window.scrollY/h,d=pos-cur;
+    var n=d>=0?frac(d):-frac(-d);
+    cur=Math.max(0,Math.min(secs.length-1,cur+n));
+    var target=cur*h;
+    if(Math.abs(target-window.scrollY)>2)window.scrollTo({top:target,behavior:reduce?'auto':'smooth'});
+  }
+  window.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(snap,140);},{passive:true});
 })();
 </script>
 </body>
